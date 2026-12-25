@@ -15,6 +15,8 @@ Ouvrir la [version française](http://127.0.0.1:4381/fr/) ou la [version anglais
 
 ## Vérifier le site en local
 
+Lancer ces commandes à la racine du projet. Si le serveur de développement tourne déjà, ouvrir un second terminal.
+
 ```sh
 npm run check
 npm test
