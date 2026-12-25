@@ -11,6 +11,8 @@ npm ci
 npm run dev
 ```
 
+## Prévisualiser les deux versions
+
 Ouvrir la [version française](http://127.0.0.1:4381/fr/) ou la [version anglaise](http://127.0.0.1:4381/en/). La démonstration est non indexable et signale explicitement ses textes fictifs et son modèle illustratif. La photo ne représente pas Nour ; sa [provenance et son prompt](docs/demo-image.md) sont documentés.
 
 ## Vérifier le site en local
