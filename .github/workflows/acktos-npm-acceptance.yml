@@ -1,0 +1,34 @@
+name: Private npm registry check
+'on':
+  push:
+    branches: ['codex/acktos-npm-acceptance-204']
+    paths: ['.github/workflows/acktos-npm-acceptance.yml']
+
+permissions:
+  packages: write
+
+jobs:
+  publish:
+    if: github.repository == 'dkrief/nour-salem' && github.run_attempt == 1
+    timeout-minutes: 4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish one metadata-only fixture to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          cat >package.json <<'JSON'
+          {
+            "name": "@dkrief/acktos-registry-test-204-4cd7ebb1",
+            "version": "0.0.1",
+            "description": "Empty package for a private registry access check",
+            "repository": {"type": "git", "url": "git+https://github.com/dkrief/nour-salem.git"},
+            "publishConfig": {"registry": "https://npm.pkg.github.com", "access": "restricted"},
+            "files": []
+          }
+          JSON
+          printf '%s\n' '@dkrief:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >.npmrc
+          npm publish --registry=https://npm.pkg.github.com --access=restricted --ignore-scripts --provenance=false
